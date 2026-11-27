@@ -227,6 +227,9 @@ ZEEK_LOG_DIR=/opt/zeek/logs/current
 WAZUH_HOST=192.168.248.20
 WAZUH_API_USER=wazuh-wui
 WAZUH_API_PASS=your_wazuh_api_password
+INDEXER_USER=admin
+INDEXER_PASS=your_indexer_password
+VERIFY_SSL=false
 
 # Alerting
 SLACK_WEBHOOK_URL=https://hooks.slack.com/services/...

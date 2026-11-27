@@ -6,7 +6,7 @@ Wazuh alert ingestion + MITRE ATT&CK auto-mapping
 Author: Elie Fuentes (enak223)
 """
 
-import json, re, sys, time, logging
+import json, os, re, sys, time, logging
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
 from typing import Optional
@@ -19,13 +19,25 @@ logging.basicConfig(
 )
 log = logging.getLogger("ghostnet.anomaly_detector")
 
-WAZUH_API_BASE  = "https://192.168.248.20:55000"
-WAZUH_USER      = "wazuh-wui"
-WAZUH_PASS      = "MyS3cr37P450r.*-"
-INDEXER_BASE    = "https://192.168.248.20:9200"
-INDEXER_USER    = "admin"
-INDEXER_PASS    = "SecretPassword"
-VERIFY_SSL      = False
+# Load variables from .env if python-dotenv is installed (optional)
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
+WAZUH_HOST      = os.environ.get("WAZUH_HOST", "192.168.248.20")
+WAZUH_API_BASE  = os.environ.get("WAZUH_API_BASE", f"https://{WAZUH_HOST}:55000")
+WAZUH_USER      = os.environ.get("WAZUH_API_USER", "wazuh-wui")
+WAZUH_PASS      = os.environ.get("WAZUH_API_PASS", "")
+INDEXER_BASE    = os.environ.get("INDEXER_BASE", f"https://{WAZUH_HOST}:9200")
+INDEXER_USER    = os.environ.get("INDEXER_USER", "admin")
+INDEXER_PASS    = os.environ.get("INDEXER_PASS", "")
+# Homelab uses self-signed certs; set VERIFY_SSL=true when using trusted certificates
+VERIFY_SSL      = os.environ.get("VERIFY_SSL", "false").lower() == "true"
+
+if not WAZUH_PASS or not INDEXER_PASS:
+    sys.exit("WAZUH_API_PASS and INDEXER_PASS must be set in .env or the environment.")
 POLL_INTERVAL   = 30
 HIGH_SEV_LEVEL  = 7
 
