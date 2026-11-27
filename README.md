@@ -215,6 +215,7 @@ nano .env
 ```dotenv
 # .env
 ANTHROPIC_API_KEY=your_anthropic_key_here
+OTX_API_KEY=your_otx_api_key
 
 # Network interface to monitor (check with: ip link show)
 MONITOR_INTERFACE=ens33

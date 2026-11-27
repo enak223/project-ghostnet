@@ -7,7 +7,7 @@ Author: Eliezer Fuentes (enak223)
 Usage: python3 otx_intel.py
 """
 
-import json, re, sys, time, logging, requests
+import json, os, re, sys, time, logging, requests
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from collections import defaultdict
@@ -15,7 +15,16 @@ from collections import defaultdict
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [OTX] %(message)s")
 log = logging.getLogger("ghostnet.otx")
 
-OTX_API_KEY    = "5ceac14e712a5a912804ce5256962970b967d4ee3c30536586884edc7dc0b3dd"
+# Load variables from .env if python-dotenv is installed (optional)
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
+OTX_API_KEY    = os.environ.get("OTX_API_KEY", "")
+if not OTX_API_KEY:
+    sys.exit("OTX_API_KEY is not set. Add it to .env or export it before running.")
 OTX_BASE       = "https://otx.alienvault.com/api/v1"
 RULES_OUT      = Path("/etc/suricata/rules/ghostnet_otx.rules")
 RULES_BACKUP   = Path("/tmp/ghostnet_otx_backup.rules")
