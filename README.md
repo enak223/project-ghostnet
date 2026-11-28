@@ -566,6 +566,7 @@ Your tasks:
 - The Suricata ruleset is trimmed to reduce noise in a homelab context. Full ET Open ruleset will generate excessive false positives on lab traffic.
 - Baseline DB (`ghostnet.db`) is gitignored — it contains network topology information.
 - **Authorized use only.** GhostNet must only be deployed on networks you own or have explicit written authorization to monitor.
+- `VERIFY_SSL=false` is the default because the homelab Wazuh API and indexer use self-signed certificates. Set `VERIFY_SSL=true` (and trust the Wazuh CA) before running GhostNet against anything outside an isolated lab.
 
 ---
 
