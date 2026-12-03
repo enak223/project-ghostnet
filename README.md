@@ -587,7 +587,7 @@ Your tasks:
 | v1.0 | Wazuh dashboard custom views | 🔲 Future |
 | v1.0 | Week-over-week baseline drift reporting | 🔲 Future |
 | v1.1 | Kali-generated attack simulation test suite | ✅ Complete |
-| v1.2 | GhostNet + NullByte unified risk dashboard | 🔲 Future |
+| v1.2 | GhostNet + CVETriage unified risk dashboard | 🔲 Future |
 | v1.3 | Encrypted baseline snapshots for forensics | 🔲 Future |
 
 ---
